@@ -27,8 +27,14 @@ export const PatientDashboard = () => {
           aiService.getAll().catch(() => ({ analyses: [] })),
           userService.getTrends().catch(() => ({ trends: [] })),
         ]);
-        setStats(statsResponse.stats);
-        const appointments = appointmentsResponse.appointments || [];
+        const appointments = appointmentService.filterByPatient(appointmentsResponse.appointments || [], user?.id) || [];
+        setStats({
+          ...statsResponse.stats,
+          myAppointments: appointments.length,
+          upcomingAppointments: appointments.filter(
+            (apt) => new Date(apt.appointmentDate) >= new Date()
+          ).length,
+        });
         setRecentAppointments(appointments.slice(0, 3));
         const analyses = analysesResponse.analyses || [];
         setRecentAnalyses(analyses.slice(0, 3));

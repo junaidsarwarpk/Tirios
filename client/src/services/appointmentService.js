@@ -11,6 +11,13 @@ export const appointmentService = {
     return response.data;
   },
 
+  filterByPatient: (appointments, patientId) => {
+    if (!patientId) return [];
+    return appointments.filter(
+      (appointment) => (appointment.patient?._id || appointment.patient) === patientId
+    );
+  },
+
   getById: async (id) => {
     const response = await api.get(`/appointments/${id}`);
     return response.data;
