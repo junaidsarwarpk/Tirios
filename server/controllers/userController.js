@@ -5,9 +5,18 @@ const getUsers = async (req, res, next) => {
     const { role, search } = req.query;
     const User = getUserModel();
     let query = {};
+    const isPatient = req.user.role === 'patient';
+
+    if (isPatient && role !== 'doctor') {
+      return res.status(403).json({ message: 'Patients can only list doctors' });
+    }
 
     if (role) {
       query.role = role;
+    }
+
+    if (isPatient) {
+      query.isActive = true;
     }
 
     if (search) {
@@ -22,6 +31,13 @@ const getUsers = async (req, res, next) => {
     // Remove passwords and sort
     users = users.map(u => {
       const { password, ...userWithoutPassword } = u;
+      if (isPatient) {
+        return {
+          _id: userWithoutPassword._id || userWithoutPassword.id,
+          name: userWithoutPassword.name,
+          specialization: userWithoutPassword.specialization,
+        };
+      }
       return userWithoutPassword;
     });
     

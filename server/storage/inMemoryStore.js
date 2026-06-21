@@ -62,6 +62,19 @@ const initializeSampleData = async () => {
       createdAt: new Date('2024-01-01'),
       updatedAt: new Date('2024-01-01'),
     },
+    {
+      _id: '5',
+      name: 'John Patient 2',
+      email: 'patient2@example.com',
+      password: hashedPassword,
+      role: 'patient',
+      phone: '+1234567890',
+      dateOfBirth: new Date('1990-01-15'),
+      bloodGroup: 'O+',
+      isActive: true,
+      createdAt: new Date('2024-01-01'),
+      updatedAt: new Date('2024-01-01'),
+    },
   ];
 
   // Sample appointments
@@ -81,6 +94,17 @@ const initializeSampleData = async () => {
     {
       _id: '2',
       patient: '1',
+      doctor: '3',
+      appointmentDate: new Date('2024-12-25'),
+      appointmentTime: '14:00',
+      status: 'pending',
+      reason: 'Follow-up consultation',
+      createdAt: new Date('2024-12-05'),
+      updatedAt: new Date('2024-12-05'),
+    },
+    {
+      _id: '3',
+      patient: '5',
       doctor: '3',
       appointmentDate: new Date('2024-12-25'),
       appointmentTime: '14:00',

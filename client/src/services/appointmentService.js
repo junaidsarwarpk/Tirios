@@ -14,7 +14,7 @@ export const appointmentService = {
   filterByPatient: (appointments, patientId) => {
     if (!patientId) return [];
     return appointments.filter(
-      (appointment) => (appointment.patient?._id || appointment.patient) === patientId
+      (appointment) => (appointment.patient?._id) === patientId
     );
   },
 

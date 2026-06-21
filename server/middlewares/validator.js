@@ -1,5 +1,10 @@
 const { body, validationResult } = require('express-validator');
 
+const isValidId = (value) => {
+  const id = String(value).trim();
+  return /^[a-f\d]{24}$/i.test(id) || /^[a-zA-Z0-9_-]+$/.test(id);
+};
+
 const validate = (validations) => {
   return async (req, res, next) => {
     await Promise.all(validations.map(validation => validation.run(req)));
@@ -49,7 +54,10 @@ const loginValidation = [
 const appointmentValidation = [
   body('doctor')
     .notEmpty().withMessage('Doctor is required')
-    .isMongoId().withMessage('Invalid doctor ID'),
+    .custom((value) => {
+      if (isValidId(value)) return true;
+      throw new Error('Invalid doctor ID');
+    }),
   body('appointmentDate')
     .notEmpty().withMessage('Appointment date is required')
     .isISO8601().withMessage('Invalid date format'),
